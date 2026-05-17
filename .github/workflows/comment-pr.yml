@@ -1,0 +1,25 @@
+name: Comment PR
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: PR number to comment on
+        required: true
+      body:
+        description: Comment body
+        required: true
+
+permissions:
+  issues: write
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment on PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          BODY: ${{ inputs.body }}
+        run: gh api repos/${{ github.repository }}/issues/${PR_NUMBER}/comments -f body="$BODY"
